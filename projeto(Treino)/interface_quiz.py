@@ -30,8 +30,8 @@ class InterfaceQuiz:
         titulo = tk.Label(
             self.janela,
             text="Hardcore Quiz",
-            font=("Arial", 24, "bold")
-            bg=("darkgray")
+            font=("Arial", 24, "bold"),
+            bg= "darkgray"
             
         )
         titulo.pack(pady=30)
@@ -76,7 +76,7 @@ class InterfaceQuiz:
 
         progresso = tk.Label(
             self.janela,
-            text=f"Pergunta {numero} de {total}"
+            text=f"Pergunta {numero} de {total}",
             bg="darkgray"
         )
         progresso.pack(pady=15)
@@ -85,7 +85,7 @@ class InterfaceQuiz:
             self.janela,
             text=pergunta.enunciado,
             font=("Arial", 16, "bold"),
-            wraplength=500
+            wraplength=500,
             bg="darkgray"
         )
         enunciado.pack(pady=20)
