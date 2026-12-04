@@ -9,5 +9,5 @@ class Pergunta(ABC):
         self.pontos = pontos
 
     @abstractmethod
-    def verificar_resposta(self, resposta):
+    def verificar_resposta(self,resposta):
         pass
