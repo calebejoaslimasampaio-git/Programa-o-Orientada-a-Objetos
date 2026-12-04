@@ -30,23 +30,32 @@ class InterfaceQuiz:
         titulo = tk.Label(
             self.janela,
             text="Quiz DS",
-            font=("Arial", 24, "bold")
+            font=("Arial", 24, "bold"),
+            bg="#2b2b2b",
+            fg="white"
         )
         titulo.pack(pady=30)
 
         texto = tk.Label(
             self.janela,
-            text="Digite seu nome para começar:"
+            text="Digite seu nome para começar:",
+            bg="#2b2b2b",
+            fg="white"
         )
         texto.pack()
 
-        self.campo_nome = tk.Entry(self.janela)
+        self.campo_nome = tk.Entry(self.janela, bg="#3c3f41", fg="white", insertbackground="white")
         self.campo_nome.pack(pady=10)
+        
 
         botao = tk.Button(
             self.janela,
             text="Começar",
             command=self.iniciar_quiz,
+            bg="#555555",      
+            activeforeground="white",
+            relief="raised"
+            
             
         )
         botao.pack(pady=20)
@@ -74,7 +83,9 @@ class InterfaceQuiz:
 
         progresso = tk.Label(
             self.janela,
-            text=f"Pergunta {numero} de {total}"
+            text=f"Pergunta {numero} de {total}",
+            bg="#2b2b2b",
+            fg="white"
         )
         progresso.pack(pady=15)
 
@@ -82,7 +93,9 @@ class InterfaceQuiz:
             self.janela,
             text=pergunta.enunciado,
             font=("Arial", 16, "bold"),
-            wraplength=500
+            wraplength=500,
+            bg="#2b2b2b",
+            fg="white"
         )
         enunciado.pack(pady=20)
 
@@ -100,6 +113,10 @@ class InterfaceQuiz:
                 height= 2,
                 wraplength= 400,
                 justify="center",
+                bg="#3c3f41",
+                fg="white",
+                activebackground="#4e5254",
+                activeforeground="white",
                 command=lambda resposta=alternativa: self.responder(resposta)
             )
 
@@ -120,14 +137,21 @@ class InterfaceQuiz:
         texto = tk.Label(
             self.janela,
             text=mensagem,
-            font=("Arial", 12, "bold")
+            font=("Arial", 12, "bold"),
+            bg="#2b2b2b",
+            fg="write"
+            
         )
         texto.pack(pady=15)
 
         proximo = tk.Button(
             self.janela,
             text="Próxima pergunta",
-            command=self.avancar
+            command=self.avancar,
+            bg="#3c3f41",
+            fg="write",
+            activebackground="#4e5254",
+            activeforeground="write"
         )
         proximo.pack(pady=10)
 
@@ -145,31 +169,43 @@ class InterfaceQuiz:
         titulo = tk.Label(
             self.janela,
             text="FIM DO QUIZ!",
-            font=("Arial", 24, "bold")
+            font=("Arial", 24, "bold"),
+            bg="#2b2b2b",
+            fg="write"
         )
         titulo.pack(pady=30)
 
         nome = tk.Label(
             self.janela,
-            text=f"Jogador: {jogador.nome}"
+            text=f"Jogador: {jogador.nome}",
+            bg="#2b2b2b",
+            fg="write"
         )
         nome.pack(pady=5)
 
         pontos = tk.Label(
             self.janela,
-            text=f"Pontuação: {jogador.consultar_pontuacao()}"
+            text=f"Pontuação: {jogador.consultar_pontuacao()}",
+            bg="#2b2b2b",
+            fg="write"
         )
         pontos.pack(pady=5)
 
         acertos = tk.Label(
             self.janela,
-            text=f"Acertos: {jogador.acertos}"
+            text=f"Acertos: {jogador.acertos}",
+            bg="#2b2b2b",
+            fg="write"
         )
         acertos.pack(pady=5)
 
         botao = tk.Button(
             self.janela,
             text="Jogar novamente",
-            command=self.mostrar_tela_inicial
+            command=self.mostrar_tela_inicial,
+            bg="#3c3f41",
+            fg="write",
+            activebackground= "#4e5254",
+            activeforeground="white"
         )
         botao.pack(pady=20)
