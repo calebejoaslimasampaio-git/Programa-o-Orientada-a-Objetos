@@ -13,18 +13,24 @@ class InterfaceQuiz:
 
         self.janela.title("Quiz DS")
         self.janela.geometry("600x450")
+
+        # Define a cor de fundo padrão da janela principal para cinza escuro
         self.janela.config(bg="#2b2b2b")
 
         self.quiz = None
         self.botoes_resposta = []
 
+        # Exibe a tela de login/boas-vindas ao iniciar o programa
         self.mostrar_tela_inicial()
 
     def limpar_tela(self):
+        """Remove todos os elementos (widgets) atuais da janela para atualizar a tela."""
         for elemento in self.janela.winfo_children():
             elemento.destroy()
 
     def mostrar_tela_inicial(self):
+        """Cria os componentes da tela inicial para o usuário digitar o nome."""
+        self.limpar_tela()
         self.limpar_tela()
 
         titulo = tk.Label(
@@ -52,15 +58,20 @@ class InterfaceQuiz:
             self.janela,
             text="Começar",
             command=self.iniciar_quiz,
-            bg="#555555",      
+            bg="#555555",
+            fg="white",
+            activebackground="#777777",      
             activeforeground="white",
-            relief="raised"
+            relief="raised",
+            bd=2,
+            font=("Arial", 11, "bold")
             
             
         )
         botao.pack(pady=20)
 
     def iniciar_quiz(self):
+        """Inicializa o jogador, carrega as perguntas e inicia o quiz de fato."""
         nome = self.campo_nome.get().strip()
 
         if nome == "":
@@ -73,6 +84,8 @@ class InterfaceQuiz:
         self.mostrar_pergunta()
 
     def mostrar_pergunta(self):
+        """Exibe na tela a pergunta atual do quiz e suas respectivas alternativas."""
+        self.limpar_tela()
         self.limpar_tela()
         self.botoes_resposta = []
 
@@ -99,6 +112,7 @@ class InterfaceQuiz:
         )
         enunciado.pack(pady=20)
 
+# Verifica se é múltipla escolha ou verdadeiro/falso para definir as opções
         if isinstance(pergunta, PerguntaMultiplaEscolha):
             alternativas = pergunta.alternativas
         else:
@@ -124,6 +138,7 @@ class InterfaceQuiz:
             self.botoes_resposta.append(botao)
 
     def responder(self, resposta):
+        """Processa a resposta escolhida, valida o acerto e desativa os botões."""
         resultado = self.quiz.responder(resposta)
 
         for botao in self.botoes_resposta:
@@ -131,15 +146,17 @@ class InterfaceQuiz:
 
         if resultado:
             mensagem = "Resposta correta! Você ganhou pontos."
+            cor_msg = "#5ec26a"  # Verde para acerto
         else:
             mensagem = "Resposta incorreta! Você perdeu pontos."
+            cor_msg = "#e05555"  # Vermelho para erro
 
         texto = tk.Label(
             self.janela,
             text=mensagem,
             font=("Arial", 12, "bold"),
             bg="#2b2b2b",
-            fg="write"
+            fg=cor_msg
             
         )
         texto.pack(pady=15)
@@ -149,19 +166,21 @@ class InterfaceQuiz:
             text="Próxima pergunta",
             command=self.avancar,
             bg="#3c3f41",
-            fg="write",
+            fg="white",
             activebackground="#4e5254",
-            activeforeground="write"
+            activeforeground="white"
         )
         proximo.pack(pady=10)
 
     def avancar(self):
+        """Avança para a próxima pergunta ou exibe o resultado final se o quiz acabou."""
         if self.quiz.proxima_pergunta():
             self.mostrar_pergunta()
         else:
             self.mostrar_resultado()
 
     def mostrar_resultado(self):
+        """Exibe a tela final com o resumo da pontuação e desempenho do jogador."""
         self.limpar_tela()
 
         jogador = self.quiz.jogador
@@ -171,41 +190,60 @@ class InterfaceQuiz:
             text="FIM DO QUIZ!",
             font=("Arial", 24, "bold"),
             bg="#2b2b2b",
-            fg="write"
+            fg="white"
         )
         titulo.pack(pady=30)
 
-        nome = tk.Label(
+# Caixa decorativa centralizada para organizar as estatísticas do jogador
+        caixa_info = tk.LabelFrame(
             self.janela,
+            text=" Resumo do Desempenho ",
+            font=("Arial", 11, "bold"),
+            bg="#2b2b2b",
+            fg="white",
+            bd=2,
+            relief="groove"
+        )
+        caixa_info.pack(pady=10, ipadx=30, ipady=10)
+
+        lbl_nome = tk.Label(
+            caixa_info,
             text=f"Jogador: {jogador.nome}",
+            font=("Arial", 12),
             bg="#2b2b2b",
-            fg="write"
+            fg="white",
+            anchor="center"
         )
-        nome.pack(pady=5)
+        lbl_nome.pack( pady=5, padx=10, fill="x")
 
-        pontos = tk.Label(
-            self.janela,
+        lbl_pontos = tk.Label(
+            caixa_info,
             text=f"Pontuação: {jogador.consultar_pontuacao()}",
+            font=("Arial", 12),
             bg="#2b2b2b",
-            fg="write"
+            fg="white"
         )
-        pontos.pack(pady=5)
+        lbl_pontos.pack(pady=5, padx=10, fill="x")
 
-        acertos = tk.Label(
-            self.janela,
+        lbl_acertos = tk.Label(
+            caixa_info,
             text=f"Acertos: {jogador.acertos}",
+            font=("Arial", 12),
             bg="#2b2b2b",
-            fg="write"
+            fg="white"
         )
-        acertos.pack(pady=5)
+        lbl_acertos.pack(pady=5, padx=10, fill="x")
 
         botao = tk.Button(
             self.janela,
             text="Jogar novamente",
             command=self.mostrar_tela_inicial,
-            bg="#3c3f41",
-            fg="write",
-            activebackground= "#4e5254",
-            activeforeground="white"
+            bg="#555555",
+            fg="white",
+            activebackground= "#777777",
+            activeforeground="white",
+            relief="raised",
+            bd=2,
+            font=("Arial", 11, "bold")
         )
         botao.pack(pady=20)
