@@ -227,7 +227,7 @@ class InterfaceQuiz:
 
         lbl_acertos = tk.Label(
             caixa_info,
-            text=f"Acertos: {jogador.acertos}",
+            text=f"Acertos: {jogador.acertos} / {self.quiz.quantidade_perguntas()}",
             font=("Arial", 12),
             bg="#2b2b2b",
             fg="white"
